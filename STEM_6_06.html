@@ -1,0 +1,285 @@
+<!doctype html><html lang=uk><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>STEM 6 · Композиція кадру</title>
+<style>
+*{box-sizing:border-box}body{background:#edf5f2;color:#103d3d;margin:0;font:clamp(17px,1.34vw,23px)/1.32 system-ui,sans-serif}header,nav,.row,.pair,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{padding:12px 3%;background:#083e40;color:white;gap:18px}a{color:#d1f791;text-decoration:none;font-weight:800}h1,h2,p{margin:0}h1{font-size:1.45em;flex:1}h2{font-size:1.22em}button,select{cursor:pointer;font:inherit;color:#164544;background:#e5f2ee;border:1px solid #c2ded6;border-radius:12px;min-height:44px;font-weight:670;padding:9px 14px}button:hover{filter:brightness(.94)}button:disabled{opacity:.58;cursor:default}header button{background:#225858;color:white;border-color:#4f7976}main{display:grid;grid-template-columns:1.46fr 1fr;gap:16px;max-width:1860px;padding:16px 2%;margin:auto}section,aside{background:#fff;border:1px solid #cfe2dc;border-radius:22px;padding:16px;min-width:0}aside{display:flex;flex-direction:column;gap:13px}nav{grid-column:1/-1;font-weight:700;gap:12px}nav span{padding:6px 14px;border-radius:20px;background:#d6ebe6;color:#47716d}nav .on{background:#0c7163;color:white}nav b{margin-left:auto;font-weight:500;color:#476663;font-size:.88em}.tools{margin-bottom:10px;gap:6px}.tools strong{flex:1}.tools button{min-width:46px;padding:5px 11px}.scene{height:clamp(310px,51vh,720px);position:relative;background:#174345;overflow:hidden;border-radius:15px;touch-action:none;cursor:grab}.scene canvas{display:block;width:100%;height:100%}.hint{padding:11px 14px;border-radius:12px;background:#f0f6f5;color:#335e59}.row{justify-content:space-between}.pair>*{flex:1}.meter{border-radius:10px;height:13px;background:#e3eeed;overflow:hidden;margin:6px 0}.meter i{display:block;background:#0b9582;height:100%;transition:width .18s}label{display:block;font-weight:650}input{display:block;width:100%;height:29px;accent-color:#067969;margin:4px 0;cursor:pointer}output{font-weight:800;color:#026b61}small{color:#416661;font-size:.88em}.primary,button[aria-pressed=true]{background:#007263;color:white;border-color:#007263}.primary{font-size:1.12em;padding:13px;width:100%}.note{margin-top:12px}.good,.bad{border-radius:12px;padding:12px;background:#dff5c2}.bad{background:#fff0cf}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.grid button{padding:9px 6px}.progress{height:8px;border-radius:6px;background:#d4e7e3;overflow:hidden}.progress i{display:block;height:100%;background:#0f897a}.hide,[hidden]{display:none!important}#answers{display:grid;gap:8px}#answers button{text-align:left}.labels{display:flex;gap:6px;margin-top:10px}.labels>*{flex:1;min-width:0;background:#eff6f4;padding:8px;border-radius:10px;font-size:.91em}.labels strong{display:block;font-size:1.16em}.labels button{border:2px solid transparent}.labels button.chosen{border-color:#007365;background:#e2f6d6}.labels .meter i{background:#168ec5}#mainControls{display:grid;gap:10px}#message:empty{display:none}#extra{margin-top:4px}summary{cursor:pointer;font-weight:700}select{width:100%}
+@media(max-width:940px){main{grid-template-columns:1fr;max-width:760px;gap:9px}.scene{height:min(42vh,56vw);min-height:195px}nav b{display:none}header{gap:7px}header button{font-size:15px;padding:6px}h1{font-size:1.15em}nav{gap:5px;font-size:15px}nav span{padding:5px 9px}section,aside{padding:11px}.labels{flex-wrap:wrap}.labels>*{flex:1 1 43%;padding:5px}.tools{font-size:15px}.tools button{padding:5px;min-width:38px}.tools strong{min-width:90px}header a{font-size:14px}main{padding:9px}#message{font-size:16px}}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 2% 0;max-width:1860px;margin:auto}#tabs button{font-size:.94em}#stage{position:relative;perspective:1100px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#285b5d,#123b41);height:auto;aspect-ratio:16/9;min-height:0;cursor:default}#disk,#blend,.icon{width:44%;aspect-ratio:1;transform-style:preserve-3d;position:relative}#disk>div,#blend,.icon{border:5px solid #f7cb71;border-radius:50%;background:#fffae8}#disk>div{position:absolute;inset:0;backface-visibility:hidden}#disk>div+div{transform:rotateX(180deg)}.string{width:100%;height:4px;background:#dfb883;position:absolute;top:50%}#paper{background:#fcfaf0;cursor:crosshair}#photo{cursor:crosshair}.big{text-align:center;color:white;width:80%;font-weight:750}.big small{color:#cff792}.big h1{font-size:clamp(44px,6vw,92px)}#answers button:disabled{opacity:1}.good{background:#dbf8b7!important}.bad{background:#ffe0d4!important}#frames{margin-top:9px}#frames button{padding:7px}main{grid-template-columns:1.56fr 1fr;align-items:start}#mainControls button{font-size:.96em}#extra button{width:100%}aside{gap:11px}#stage canvas{position:absolute;inset:0} @media(max-width:940px){main{grid-template-columns:1fr}#tabs{justify-content:center}#tabs button,.pair button{font-size:15px;padding:5px 8px}header b{display:none}header button{font-size:14px}header h1{font-size:18px}.pair{gap:4px}#frames button{font-size:14px;padding:4px}} #lessonSwitch{display:flex;gap:4px;padding:4px;background:#052f32;border-radius:15px}#lessonSwitch button{border:none;background:transparent;color:white;padding:7px 14px;border-radius:11px;font-size:17px;min-height:40px}#lessonSwitch button[aria-selected=true]{background:#cff58e;color:#113f36}#lessonSwitch button[aria-selected=false]{box-shadow:inset 0 0 0 1px #78afa4}#instructions{max-width:1100px;margin:16px auto;padding:0 14px}#instructions article{background:white;border:1px solid #c5ded5;border-radius:18px;padding:clamp(14px,2vw,28px);line-height:1.43}#instructions .purpose{margin:6px 0 14px;color:#215d55}#instructions label{display:grid;align-items:start;grid-template-columns:30px 1fr;gap:10px;padding:12px 6px;border-top:1px solid #d3e6df;cursor:pointer;font-weight:400}#instructions input{width:24px;height:24px;margin:2px 0;accent-color:#057161}#instructions label:has(:checked){background:#eff9e4}#instructions strong{display:block;color:#006a5d;margin-bottom:3px}#instructions .ending{background:#e4f4d3;padding:14px;border-radius:12px;margin:8px 0 16px}#instructions .row{gap:10px}#instructions output{font-size:1em}#instructions button{padding:10px 17px}#workPane{display:contents}body.reading #workPane{display:block;position:fixed;inset:0;visibility:hidden;pointer-events:none;overflow:hidden}body.reading{overflow:auto}#instructions[hidden]{display:none!important}@media(max-width:950px){header{flex-wrap:wrap}#lessonSwitch{order:10;flex:1 0 100%}#lessonSwitch button{flex:1}#instructions{padding:0;margin:10px 0}#instructions label{grid-template-columns:25px 1fr;gap:6px}#instructions article{padding:13px}header h1{min-width:120px}}#whyPane{max-width:1280px;margin:16px auto;padding:0 14px;line-height:1.44}#whyPane article{display:grid;grid-template-columns:2fr 3fr;align-items:start;gap:16px}#whyPane .exblock{padding:20px;background:white;border:1px solid #cde0d8;border-radius:18px}#whyPane h2,#whyPane h3{margin:0 0 6px;color:#006459}#whyPane h3{font-size:1.08em}#whyPane .whyrow+ .whyrow{margin-top:14px;padding-top:14px;border-top:1px solid #d9e6df}#whyPane figure{margin:18px 0 0;background:#eef7f3;border-radius:13px;padding:4px}#whyPane .think{grid-column:1/-1;padding:14px 19px;background:#def3c3;border-radius:15px}#whyPane button{grid-column:1/-1}@media(max-width:1100px){#lessonSwitch{order:10;flex:1 0 100%}#lessonSwitch button{flex:1}}@media(max-width:760px){#whyPane article{grid-template-columns:1fr}#whyPane{padding:0}#whyPane .exblock{padding:14px}#lessonSwitch button{padding:7px 1px;font-size:clamp(12px,3.78vw,16px);min-height:44px}#lessonSwitch{gap:3px}}</style>
+<header><a href="index.html">‹ STEM 6</a><h1>Композиція кадру</h1><div id="lessonSwitch" role="tablist" aria-label="Режим роботи"><button role="tab" aria-controls="workPane" aria-selected="true" id="taskTab" onclick="lessonClock.switchPlan(false)">Завдання</button><button role="tab" aria-controls="instructions" aria-selected="false" tabindex="-1" id="planTab" onclick="lessonClock.switchPlan(true)">Інструкція</button><button role="tab" id="whyTab" aria-controls="whyPane" tabindex="-1" aria-selected="false" onclick="lessonClock.switchPlan(2)">Пояснення</button></div><button onclick="location.reload()">↺ Спочатку</button><button id=full onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button></header><div id="whyPane" hidden role="tabpanel" aria-labelledby="whyTab"><article><div class="exblock"><h2>Як розташування об’єкта змінює кадр?</h2><p>Композиція — це розташування об’єктів на зображенні. Вона допомагає глядачеві помітити головне й зрозуміти, що відбувається довкола.</p><figure><svg viewBox="0 0 460 166" width="100%" aria-hidden="true"><rect x="19" y="12" width="192" height="105" rx="5" fill="#8ed7ef"/><rect x="19" y="47" width="192" height="70" rx="0" fill="#65b485"/><path d="M19 47L211 47" stroke="#107666" stroke-width="3"/><text x="115" y="149" text-anchor="middle" font-size="18" font-weight="700" fill="#114643">Горизонт 33 %</text><circle cx="173" cy="30" r="12" fill="#fff59b"/><rect x="249" y="12" width="192" height="105" rx="5" fill="#8ed7ef"/><rect x="249" y="82" width="192" height="35" rx="0" fill="#65b485"/><path d="M249 82L441 82" stroke="#107666" stroke-width="3"/><text x="345" y="149" text-anchor="middle" font-size="18" font-weight="700" fill="#114643">Горизонт 67 %</text><circle cx="403" cy="30" r="12" fill="#fff59b"/></svg></figure></div><div class="exblock"><div class="whyrow"><h3>Як читати сітку?</h3><p>Сітка третин утворює дев’ять рівних прямокутників. Її лінії проходять приблизно на 33 % і 67 % ширини та висоти. Чотири перетини — зручні орієнтири для головного об’єкта.</p></div><div class="whyrow"><h3>Чому за більшого числа горизонт нижче?</h3><p>У фотостудії відстань вимірюємо від верхнього краю. Якщо горизонт проходить на 67 % висоти, небо займає близько двох третин кадру. При 33 % більше місця залишається для землі або води.</p></div><div class="whyrow"><h3>Навіщо інші орієнтири?</h3><p>У сітці золотого перетину лінії ближче до центру — приблизно на 38 % і 62 %. Спіраль підказує, як спрямувати погляд уздовж вигнутої лінії. Для симетричної сцени вдалим може бути й центр.</p></div></div><div class="think"><b>Поміркуй. </b>Як розмістити горизонт, якщо хочеш, щоб глядач насамперед помітив відображення човна у воді?</div><button class="primary" onclick="lessonClock.switchPlan(0)">Повернутися до завдання →</button></article></div><div id="instructions" role="tabpanel" aria-labelledby="planTab" hidden><article><h2>План роботи · Композиція кадру</h2><p class="purpose">Створи два варіанти одного кадру й поясни, як розташування об’єкта та горизонту спрямовує погляд.</p><div class="row"><small>Позначай виконані кроки</small><output id="planTotal" aria-live="polite">Виконано 0 з 5</output></div><label><input type=checkbox><span><strong>1. Порівняй сітки</strong>У вкладці «Геометрія кадру» вибери «Без сітки», «Третини», «Золотий перетин» і «Спіраль». Простеж, як змінюються орієнтири на тому самому пейзажі.</span></label><label><input type=checkbox><span><strong>2. Розмісти об’єкт</strong>Перейди до «Фотостудії». Вибери кулю та сітку «Третини». Торкнися верхньої червоної точки або перетягни до неї кулю.</span></label><label><input type=checkbox><span><strong>3. Налаштуй горизонт</strong>Повзунком сумісти горизонт із нижньою лінією. Значення відраховується від верху кадру. Перевір обидві позначки ✓. Сховай сітку й оціни вигляд.</span></label><label><input type=checkbox><span><strong>4. Порівняй фотографії</strong>Натисни «Зробити знімок». Перемикай «До» та «Після». Де більше неба? Який кадр краще привертає увагу до кулі?</span></label><label><input type=checkbox><span><strong>5. Зміни сюжет</strong>Натисни «Змінити кадр». Спробуй вітрильник і золотий перетин. Розмісти човен на воді, а горизонт — вище. Зроби знімок і пройди «Перевірку».</span></label><div class="ending"><strong>Сформулюй висновок</strong>Який варіант тобі подобається більше і чому? Збіг із сіткою — умова цієї вправи. Власний вибір композиції поясни тим, що бачиш у кадрі.</div><button class="primary" onclick="lessonClock.switchPlan(false)">Повернутися до завдання →</button></article></div><script>
+const lessonClock=(()=>{let frozen=null,offset=0,current=0;
+const tabs=['taskTab','planTab','whyTab'],panes=['workPane','instructions','whyPane'],scrolls=[0,0,0],pending=[];
+const now=()=> (frozen??performance.now())-offset;
+const frame=fn=>requestAnimationFrame(()=>{if(frozen!==null)pending.push(fn);else fn(now())});
+function switchPlan(v){const n=Number(v);if(n===current)return;scrolls[current]=scrollY
+if(!current)frozen=performance.now()
+if(!n){offset+=performance.now()-frozen;frozen=null;pending.splice(0).forEach(frame)}
+current=n;document.body.classList.toggle('reading',!!n)
+tabs.forEach((id,i)=>{const b=document.getElementById(id),p=document.getElementById(panes[i]);b.setAttribute('aria-selected',String(i===n));b.tabIndex=i===n?0:-1;if(i)p.hidden=i!==n;else p.inert=!!n})
+document.getElementById(tabs[n]).focus({preventScroll:true});scrollTo(0,scrolls[n])}
+document.getElementById('lessonSwitch').onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();switchPlan((current+(e.key==='ArrowRight'?1:2))%3)}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current)switchPlan(0)})
+document.getElementById('instructions').onchange=()=>document.getElementById('planTotal').textContent='Виконано '+document.querySelectorAll('#instructions input:checked').length+' з 5'
+return {now,frame,switchPlan}})()
+</script><div id="workPane" role="tabpanel" aria-labelledby="taskTab">
+<div id=tabs></div><main><nav><span class=on>1 · Спробуй</span><span>2 · Порівняй</span><span>3 · Поясни</span><b></b></nav>
+<section><div class=tools><strong id=caption></strong></div><div class=scene id=stage></div><div id=read></div><div class="hint note" id=message></div></section>
+<aside><h2 id=task></h2><p id=guide></p><div id=mainControls></div><div id=actions class=pair></div><div id=answers></div><div id=feedback hidden aria-live=polite></div><div id=extra></div></aside></main></div>
+<script></script><script>
+const $=id=>document.getElementById(id),put=(id,t)=>$(id).innerHTML=t,txt=(id,t)=>$(id).textContent=t,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t;
+if(!document.fullscreenEnabled)$('full').hidden=true
+function step(i,q,g){document.querySelectorAll('nav span').forEach((e,n)=>e.classList.toggle('on',n==i));txt('task',q);txt('guide',g)}
+function btn(label,fn,cls='') {return '<button class="'+cls+'" onclick="'+fn+'">'+label+'</button>'}
+function act(label,fn){put('actions',btn(label,fn,'primary'))}
+function bar(v){return '<div class=meter><i style="width:'+clamp(v,0,100)+'%"></i></div>'}
+function slider(id,name,min,max,v,unit,dx=1){return '<label><span class=row>'+name+'<output id="'+id+'Out">'+v+unit+'</output></span><input id="'+id+'" type=range min='+min+' max='+max+' step='+dx+' value='+v+' oninput="adjust()"></label>'}
+function say(ok,t){$('feedback').hidden=false;$('feedback').className=ok?'good':'bad';txt('feedback',t)}
+function quiz(q,opts,correct,reason,hint){step(2,q,'Обери відповідь за результатами досліду.');$('feedback').hidden=true;put('mainControls','');put('actions','');put('extra','');put('answers','');opts.forEach((o,i)=>{let b=document.createElement('button');b.textContent=o;b.onclick=()=>{say(i==correct,i==correct?'Правильно! '+reason:hint);if(i==correct){b.className='good';[...$('answers').children].forEach(x=>x.disabled=true);put('extra',btn('Повторити дослід','location.reload()'))}};$('answers').append(b)})}
+window.addEventListener('error',e=>{if(/webgl/i.test(e.message))txt('message','Для 3D потрібен WebGL. Спробуй інший браузер із підтримкою 3D.')})
+let mode=0,round=0,score=0
+const panel=(id,s)=>put(id,s),buttons=(list,fn,sel)=>list.map((t,i)=>'<button aria-pressed="'+(i===sel)+'" onclick="'+fn+'('+i+')">'+t+'</button>').join('')
+function show(i){
+mode=i;for(let k of ['mainControls','actions','answers','extra','read','task','guide','message','stage'])put(k,'')
+$('feedback').hidden=true;put('tabs',buttons(labels,'show',i));txt('caption',labels[i])
+if(i===labels.length-1){round=score=0;question()}else modules[i]()
+}
+function question(){
+let [q,opts,right,why]=questions[round];step(2,q,'Обери одну відповідь.');$('feedback').hidden=true
+put('stage','<div class=big><small>Перевір себе</small><h1>'+(round+1)+' / '+questions.length+'</h1>'+bar((round)*100/questions.length)+'Правильних відповідей · '+score+'</div>')
+put('answers',buttons(opts,'answer',-1));put('actions','');put('extra','');txt('message','Обміркуй, що ти побачив у дослідах.')
+}
+function answer(i){
+const [q,opts,right,why]=questions[round];if($('answers').firstChild.disabled)return
+if(i===right)score++;[...$('answers').children].forEach((b,j)=>{b.disabled=true;if(j===right)b.className='good';else if(j===i)b.className='bad'})
+say(i===right,(i===right?'Правильно! ':'Правильна відповідь виділена зеленим. ')+why);txt('message','Правильна відповідь · '+opts[right]);put('extra',btn(round===4?'Результат':'Далі →','nextQ()','primary'))}
+function nextQ(){if(++round<5)return question();put('stage','<div class=big>Твій результат<h1>'+score+' з 5</h1>'+bar(score*20)+'</div>');step(2,'Підсумок','Поясни своїми словами, що змінилося під час досліду.');put('answers','');$('feedback').hidden=true;put('extra',btn('Повторити перевірку','show(labels.length-1)','primary'));txt('message','Можна повернутися до будь-якої вправи вгорі.')}
+        let studioState = {
+            scene: 'balloon',
+            grid: 'thirds',
+            horizonY: 0.50, // 67% зверху (нижня третина)
+            objX: 0.50,     // Початково по центру (погана композиція, учень має виправити!)
+            objY: 0.50,
+            isDragging: false
+        };
+
+        function getPowerPoints() {
+            if (studioState.grid === 'thirds') {
+                return [
+                    { x: 0.333, y: 0.333 },
+                    { x: 0.667, y: 0.333 },
+                    { x: 0.333, y: 0.667 },
+                    { x: 0.667, y: 0.667 }
+                ];
+            } else {
+                return [
+                    { x: 0.382, y: 0.382 },
+                    { x: 0.618, y: 0.382 },
+                    { x: 0.382, y: 0.618 },
+                    { x: 0.618, y: 0.618 }
+                ];
+            }
+        }
+
+        function drawStudio() {
+            const w = studioCanvas.width;
+            const h = studioCanvas.height;
+            if (!w || !h) return;
+
+            stCtx.clearRect(0, 0, w, h);
+            const hy = h * studioState.horizonY;
+
+            // 1. Малюємо фон залежно від обраної сцени
+            if (studioState.scene === 'balloon') {
+                // Небо
+                const sky = stCtx.createLinearGradient(0, 0, 0, hy);
+                sky.addColorStop(0, '#0284c7');
+                sky.addColorStop(1, '#bae6fd');
+                stCtx.fillStyle = sky;
+                stCtx.fillRect(0, 0, w, hy);
+
+                // Гори на горизонті
+                stCtx.fillStyle = '#334155';
+                stCtx.beginPath();
+                stCtx.moveTo(0, hy);
+                stCtx.lineTo(w * 0.25, hy - h * 0.18);
+                stCtx.lineTo(w * 0.55, hy);
+                stCtx.lineTo(w * 0.80, hy - h * 0.22);
+                stCtx.lineTo(w, hy);
+                stCtx.fill();
+
+                // Зелена долина
+                const ground = stCtx.createLinearGradient(0, hy, 0, h);
+                ground.addColorStop(0, '#16a34a');
+                ground.addColorStop(1, '#064e3b');
+                stCtx.fillStyle = ground;
+                stCtx.fillRect(0, hy, w, h - hy);
+
+                // Головний об'єкт: Повітряна куля
+                const ox = w * studioState.objX;
+                const oy = h * studioState.objY;
+                
+                // Кошик
+                stCtx.fillStyle = '#78350f';
+                stCtx.fillRect(ox - 10, oy + 26, 20, 14);
+                // Стропи
+                stCtx.strokeStyle = '#cbd5e1';
+                stCtx.lineWidth = 1.5;
+                stCtx.beginPath();
+                stCtx.moveTo(ox - 8, oy + 26); stCtx.lineTo(ox - 14, oy + 10);
+                stCtx.moveTo(ox + 8, oy + 26); stCtx.lineTo(ox + 14, oy + 10);
+                stCtx.stroke();
+                // Купол кулі
+                const balGrad = stCtx.createRadialGradient(ox - 8, oy - 12, 5, ox, oy - 5, 32);
+                balGrad.addColorStop(0, '#fde047');
+                balGrad.addColorStop(0.5, '#f97316');
+                balGrad.addColorStop(1, '#dc2626');
+                stCtx.fillStyle = balGrad;
+                stCtx.beginPath();
+                stCtx.arc(ox, oy - 8, 28, Math.PI, 0);
+                stCtx.bezierCurveTo(ox + 28, oy + 8, ox + 12, oy + 15, ox, oy + 15);
+                stCtx.bezierCurveTo(ox - 12, oy + 15, ox - 28, oy + 8, ox - 28, oy - 8);
+                stCtx.fill();
+
+            } else if (studioState.scene === 'boat') {
+                // Світанок над морем
+                const sky = stCtx.createLinearGradient(0, 0, 0, hy);
+                sky.addColorStop(0, '#1e1b4b');
+                sky.addColorStop(0.6, '#be185d');
+                sky.addColorStop(1, '#fb923c');
+                stCtx.fillStyle = sky;
+                stCtx.fillRect(0, 0, w, hy);
+
+                // Море
+                const sea = stCtx.createLinearGradient(0, hy, 0, h);
+                sea.addColorStop(0, '#0369a1');
+                sea.addColorStop(1, '#082f49');
+                stCtx.fillStyle = sea;
+                stCtx.fillRect(0, hy, w, h - hy);
+
+                // Головний об'єкт: Вітрильник
+                const ox = w * studioState.objX;
+                const oy = h * studioState.objY;
+                // Корпус
+                stCtx.fillStyle = '#f8fafc';
+                stCtx.beginPath();
+                stCtx.moveTo(ox - 34, oy + 12);
+                stCtx.lineTo(ox + 34, oy + 12);
+                stCtx.lineTo(ox + 22, oy + 26);
+                stCtx.lineTo(ox - 24, oy + 26);
+                stCtx.closePath();
+                stCtx.fill();
+                // Щогла і вітрило
+                stCtx.strokeStyle = '#cbd5e1';
+                stCtx.lineWidth = 3;
+                stCtx.beginPath();
+                stCtx.moveTo(ox, oy + 12); stCtx.lineTo(ox, oy - 35);
+                stCtx.stroke();
+
+                stCtx.fillStyle = '#fef08a';
+                stCtx.beginPath();
+                stCtx.moveTo(ox + 2, oy - 32);
+                stCtx.lineTo(ox + 30, oy + 8);
+                stCtx.lineTo(ox + 2, oy + 8);
+                stCtx.closePath();
+                stCtx.fill();
+
+            } else {
+                // Космос
+                stCtx.fillStyle = '#030712';
+                stCtx.fillRect(0, 0, w, h);
+                // Зірки
+                stCtx.fillStyle = '#ffffff';
+                for (let i = 0; i < 35; i++) {
+                    const sx = ((i * 97) % 100) / 100 * w;
+                    const sy = ((i * 53) % 100) / 100 * hy;
+                    stCtx.fillRect(sx, sy, 2, 2);
+                }
+                // Поверхня Місяця
+                stCtx.fillStyle = '#334155';
+                stCtx.beginPath();
+                stCtx.ellipse(w / 2, h + (h - hy) * 0.4, w * 0.7, (h - hy) * 1.4, 0, Math.PI, 0);
+                stCtx.fill();
+
+                // Головний об'єкт: Космонавт
+                const ox = w * studioState.objX;
+                const oy = h * studioState.objY;
+                // Рюкзак і тіло
+                stCtx.fillStyle = '#e2e8f0';
+                stCtx.fillRect(ox - 16, oy - 8, 32, 34);
+                // Шолом
+                stCtx.beginPath();
+                stCtx.arc(ox, oy - 18, 16, 0, Math.PI * 2);
+                stCtx.fill();
+                // Візор
+                stCtx.fillStyle = '#f59e0b';
+                stCtx.beginPath();
+                stCtx.arc(ox + 3, oy - 18, 10, 0, Math.PI * 2);
+                stCtx.fill();
+            }
+
+            if(clean)return; // 2. Малюємо композиційну сітку поверх зображення
+            const lines = studioState.grid === 'thirds' ? [0.333, 0.667] : [0.382, 0.618];
+            stCtx.strokeStyle = studioState.grid === 'thirds' ? 'rgba(56, 189, 248, 0.8)' : 'rgba(251, 191, 36, 0.85)';
+            stCtx.lineWidth = 1.5;
+            stCtx.setLineDash([6, 6]);
+
+            lines.forEach(pos => {
+                // Вертикальні
+                stCtx.beginPath();
+                stCtx.moveTo(w * pos, 0);
+                stCtx.lineTo(w * pos, h);
+                stCtx.stroke();
+                // Горизонтальні
+                stCtx.beginPath();
+                stCtx.moveTo(0, h * pos);
+                stCtx.lineTo(w, h * pos);
+                stCtx.stroke();
+            });
+            stCtx.setLineDash([]);
+
+            // 4 Точки сили
+            getPowerPoints().forEach(pt => {
+                stCtx.fillStyle = 'rgba(244, 63, 94, 0.85)';
+                stCtx.beginPath();
+                stCtx.arc(w * pt.x, h * pt.y, 6, 0, Math.PI * 2);
+                stCtx.fill();
+                stCtx.strokeStyle = '#ffffff';
+                stCtx.lineWidth = 1.5;
+                stCtx.stroke();
+            });
+
+            // Рамка виділення навколо об'єкта для зручності перетягування
+            stCtx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+            stCtx.lineWidth = 1;
+            stCtx.strokeRect(w * studioState.objX - 38, h * studioState.objY - 38, 76, 76);
+        }
+const labels=['Геометрія кадру','Фотостудія','Порівняння','Перевірка'],modules=[theory,studio,compare]
+let studioCanvas,stCtx,clean=false,saved=null,spiral=false
+const scenes=['balloon','boat','space'],titles=['Куля','Вітрильник','Астронавт']
+function canvas6(){put('stage','<canvas width=800 height=450 id=photo></canvas>');studioCanvas=$('photo');stCtx=studioCanvas.getContext('2d')}
+function theory(){canvas6();step(0,'Де зупиняється погляд?','Перемикай сітки на одному пейзажі. Знайди чотири точки перетину.')
+put('mainControls','<div id=grids class=grid></div><div class=hint id=explain></div>');act('До фотостудії →','show(1)');grid6(1)}
+function grid6(i){let old=studioState;studioState={scene:'balloon',grid:i===2?'gold':'thirds',objX:.667,objY:.333,horizonY:.667};put('grids',buttons(['Без сітки','Третини','Золотий перетин','Спіраль'],'grid6',i));clean=i===0||i===3;drawStudio()
+if(i===3){let c=stCtx;c.save();c.translate(534,150);c.beginPath();for(let a=-13;a<.43;a+=.015){let r=268*Math.exp(.30635*a);c.lineTo(-r*Math.cos(a),r*Math.sin(a))}c.strokeStyle='#fff28c';c.lineWidth=5;c.stroke();c.restore()}
+txt('explain',['Який предмет ти помічаєш першим?','Дві горизонтальні та дві вертикальні лінії утворюють 9 рівних прямокутників.','Золоте число φ ≈ 1,618. Лінії проходять приблизно на 38 % і 62 % ширини та висоти.','Золота спіраль підказує шлях до головного об’єкта. Її можна наближено побудувати за числами Фібоначчі.'][i]);txt('message','Композиція — розташування об’єктів у кадрі. Сітки допомагають експериментувати.');studioState=old;clean=false}
+function studio(){canvas6();step(0,'Створи свій кадр','Торкнись кадру або перетягни об’єкт до червоної точки. Повзунком сумісти горизонт із лінією.')
+put('mainControls','<div class=pair id=scenes></div><div class=pair id=grids></div>'+slider('horiz','Висота горизонту від верху',20,80,50,' %')+'<div class=hint id=check></div>');act('Зробити знімок →','shoot()');put('extra',btn('Сховати сітку','toggleGrid()'));clean=false;refresh()
+function move(e){let rect=studioCanvas.getBoundingClientRect();studioState.objX=clamp((e.clientX-rect.left)/rect.width,.06,.94);studioState.objY=clamp((e.clientY-rect.top)/rect.height,.1,.9);refresh()}
+studioCanvas.onpointerdown=e=>{studioCanvas.setPointerCapture(e.pointerId);move(e)};studioCanvas.onpointermove=e=>{if(studioCanvas.hasPointerCapture(e.pointerId))move(e)}}
+function scene6(i){studioState.scene=scenes[i];studioState.objX=.5;studioState.objY=.5;studioState.horizonY=.5;refresh()}
+function toggleGrid(){clean=!clean;$('extra').firstChild.textContent=clean?'Показати сітку':'Сховати сітку';refresh()}
+function changeGrid(i){studioState.grid=i?'gold':'thirds';if(clean)toggleGrid();else refresh()}
+function adjust(){studioState.horizonY=+$('horiz').value/100;refresh()}
+function test6(){let s=studioState,pt=getPowerPoints(),ok=pt.some(p=>Math.hypot(p.x-s.objX,p.y-s.objY)<.052),h=pt.some(p=>Math.abs(p.y-s.horizonY)<.025),valid=s.scene==='boat'?s.objY+.025>s.horizonY:s.objY+.08<s.horizonY;return [ok,h,valid]}
+function refresh(){$("feedback").hidden=true;drawStudio();let s=studioState;put('scenes',buttons(titles,'scene6',scenes.indexOf(s.scene)));put('grids',buttons(['Третини','Золотий перетин'],'changeGrid',+(s.grid==='gold')));$('horiz').value=Math.round(s.horizonY*100);txt('horizOut',$('horiz').value+' %')
+let [ok,h,v]=test6();put('check',(ok?'✓':'○')+' Об’єкт біля перетину<br>'+(h?'✓':'○')+' Горизонт на лінії');txt('message',!v?s.scene==='boat'?'Опусти човен на воду.':'Підніми об’єкт над горизонтом.':ok&&h?'Обидві умови виконано. Зроби знімок!':'Спробуй верхню точку й нижню лінію для кулі, навпаки — для човна.')}
+function shoot(){let [o,h,v]=test6();if(!v||!o||!h){say(false,!v?$('message').textContent:!o?'Перемісти центр об’єкта на червону точку.':'Спробуй 33 або 67 % для третин, 38 або 62 % для золотого перетину.');return}saved={...studioState};show(2)}
+function compare(){step(1,'Яке фото ти обереш?','Перемикай кадри. У якому більше неба? Яке розташування краще підкреслює об’єкт?')
+if(!saved){step(1,'Спочатку зроби знімок','У фотостудії розмісти об’єкт і натисни «Зробити знімок».');canvas6();clean=true;drawStudio();clean=false;act('До фотостудії →','show(1)');return}
+canvas6();put('mainControls','<div class=pair id=versions></div>'+btn('Змінити кадр','show(1)'));version(1);act('До перевірки →','show(3)')}
+function version(n){let old=studioState;studioState=n?saved:{...saved,horizonY:.5,objX:.5,objY:.5};clean=true;drawStudio();clean=false;studioState=old;put('versions',buttons(['До','Після'],'version',n));txt('caption',n?'Твій знімок':'Початковий кадр');txt('message','Сітка — підказка для фотографа. Центральна композиція теж може бути вдалою.')}
+const questions=[
+['Скільки рівних прямокутників дає сітка третин?',['4','9','3'],1,'Три ряди по три прямокутники.'],
+['Де розташовані чотири позначені точки?',['На перетинах ліній','У кутах','У центрі'],0,'Це орієнтири для розміщення об’єкта.'],
+['Як залишити більше неба у кадрі?',['Підняти горизонт','Змінити колір','Опустити горизонт'],2,'Нижчий горизонт збільшує частину кадру над ним.'],
+['Яке наближене значення золотого числа φ?',['3,14','1,618','0,5'],1,'Сітка золотого перетину має інші пропорції, ніж сітка третин.'],
+['Для чого фотографу спіраль?',['Спрямувати погляд до об’єкта','Налаштувати звук','Виміряти час'],0,'Вигнуті лінії можуть вести погляд до важливої деталі.']]
+show(0)
+</script></html>
